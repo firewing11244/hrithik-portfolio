@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <radialGradient id="v4Glow" cx="52%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#ef4444" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080d16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tuonoBody" x1="160" y1="130" x2="590" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="apriliaRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="420" rx="16" fill="#080d16"/>
+  <rect width="800" height="420" rx="16" fill="url(#v4Glow)"/>
+
+  <!-- Telemetry Grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="340" x2="800" y2="340"/>
+    <line x1="40" y1="60" x2="760" y2="60" stroke-dasharray="4 6"/>
+    <line x1="120" y1="40" x2="120" y2="360" stroke-dasharray="4 6"/>
+    <line x1="680" y1="40" x2="680" y2="360" stroke-dasharray="4 6"/>
+  </g>
+
+  <!-- Corner HUD Markers -->
+  <g stroke="#f97316" stroke-width="1.5" opacity="0.85">
+    <path d="M24 44 V24 H44"/>
+    <path d="M756 24 H776 V44"/>
+    <path d="M24 376 V396 H44"/>
+    <path d="M756 396 H776 V376"/>
+  </g>
+
+  <!-- Rear Wheel -->
+  <g transform="translate(205, 278)">
+    <circle r="62" fill="#020617" stroke="#334155" stroke-width="12"/>
+    <circle r="54" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="14 8" opacity="0.7"/>
+    <circle r="38" fill="#0b1120" stroke="#475569" stroke-width="2"/>
+    <circle r="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+    <path d="M0 -38 L0 38 M-33 -19 L33 19 M-33 19 L33 -19" stroke="#64748b" stroke-width="2.5"/>
+  </g>
+
+  <!-- Front Wheel -->
+  <g transform="translate(595, 278)">
+    <circle r="62" fill="#020617" stroke="#334155" stroke-width="12"/>
+    <circle r="54" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="14 8" opacity="0.7"/>
+    <circle r="40" fill="#0b1120" stroke="#64748b" stroke-width="2"/>
+    <circle r="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+    <path d="M0 -38 L0 38 M-33 -19 L33 19 M-33 19 L33 -19" stroke="#64748b" stroke-width="2.5"/>
+  </g>
+
+  <!-- Under-slung Swingarm & Titanium Exhaust -->
+  <path d="M205 278 L348 258 L360 278 L215 290 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M235 282 L345 272 L365 294 L240 298 Z" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Inverted Front Forks -->
+  <path d="M512 128 L595 278" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+  <path d="M518 134 L601 278" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Exposed V4 Engine Block & Frame Spar -->
+  <rect x="358" y="192" width="110" height="84" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <path d="M335 162 L485 154 L450 202 L345 212 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Aggressive Hyper-Naked Tail, Tank & Half-Fairing -->
+  <path d="M138 158 L258 176 L346 146 L448 138 L525 152 L552 178 L522 212 L462 192 L352 198 L272 194 L166 180 Z"
+        fill="url(#tuonoBody)" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Upright Hyper-Naked Handlebars & Flyscreen -->
+  <path d="M465 118 L482 142" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M498 138 C516 118 538 122 548 148 L520 156 Z" fill="#f97316" fill-opacity="0.22" stroke="#f97316" stroke-width="1.5"/>
+
+  <!-- Aprilia Racing Tricolore / Red-Orange Accent & Internal Wing -->
+  <path d="M352 162 L495 154 L502 162 L356 170 Z" fill="url(#apriliaRed)"/>
+  <path d="M496 190 L554 182 L546 196 L490 200 Z" fill="#0f172a" stroke="#f97316" stroke-width="1.5"/>
+
+  <!-- Triple LED Signature Headlight -->
+  <path d="M538 168 L568 176 L546 184 Z" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+
+  <!-- Telemetry Callouts -->
+  <g font-family="monospace" font-size="11" fill="#94a3b8">
+    <text x="36" y="48" fill="#f97316" font-weight="bold">APRILIA TUONO V4 // APRC TELEMETRY</text>
+    <text x="36" y="66">1077cc 65° V4  |  AWC / AEB / ATC  |  HYPER-NAKED</text>
+    <text x="764" y="48" text-anchor="end" fill="#e2e8f0">12,500 RPM TORQUE</text>
+    <text x="36" y="382" fill="#64748b">ENGINE ARCHITECTURE: NARROW 65° V-FOUR</text>
+    <text x="764" y="382" text-anchor="end" fill="#f97316">APRC SUITE: ACTIVE</text>
+  </g>
+</svg>
