@@ -5,6 +5,7 @@ roleOrContext: "Honours Research (2 Trimesters)"
 status: "Ongoing Research"
 category: "research"
 stack: ["Vision-Language Models", "3D Geometric Reasoning", "Robotics"]
+github: "https://github.com/firewing11244/genai-industrial-robotics"
 metricLabel: "Phase"
 metricValue: "Dataset Investigation"
 problem: "Conventional industrial manipulators depend on brittle object-specific hardcoding or large task-specific datasets, breaking when unseen parts arrive."

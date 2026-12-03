@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Copy, FileText, Gamepad2, Github, Search, Terminal, Zap } from "lucide-react";
+import { ArrowRight, Copy, FileText, Gamepad2, Github, Search, Terminal } from "lucide-react";
 
 interface CommandAction {
   id: string;
@@ -14,7 +14,6 @@ interface CommandAction {
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
-  onToggleRecruiter: () => void;
   onCopyEmail: () => void;
   githubUrl: string;
 }
@@ -22,7 +21,6 @@ interface CommandPaletteProps {
 export function CommandPalette({
   isOpen,
   onClose,
-  onToggleRecruiter,
   onCopyEmail,
   githubUrl,
 }: CommandPaletteProps) {
@@ -52,20 +50,12 @@ export function CommandPalette({
   };
 
   const actions: CommandAction[] = [
-    { id: "projects", label: "Jump to Featured Projects", hint: "Engineering & Research", run: () => jumpTo("projects") },
-    { id: "research", label: "Jump to Research & Experimentation", hint: "Benchmarks & VLM", run: () => jumpTo("research") },
-    { id: "demos", label: "Jump to Engineering Playground Demos", hint: "Interactive", run: () => jumpTo("demos") },
-    { id: "capabilities", label: "Jump to Technical Capabilities", hint: "Skills & Evidence", run: () => jumpTo("capabilities") },
-    { id: "about", label: "Jump to Experience & Education", hint: "Deakin · Work", run: () => jumpTo("about") },
-    {
-      id: "recruiter",
-      label: "Toggle 30-Second Recruiter Overview",
-      hint: "Compact Summary",
-      run: () => {
-        onToggleRecruiter();
-        onClose();
-      },
-    },
+    { id: "projects", label: "Jump to Selected Work", hint: "Flagship & Projects", run: () => jumpTo("projects") },
+    { id: "research", label: "Jump to Research Benchmarks", hint: "n=18 & n=88", run: () => jumpTo("research") },
+    { id: "demos", label: "Jump to Interactive Workbench", hint: "Live Demos", run: () => jumpTo("demos") },
+    { id: "skills", label: "Jump to Technical Toolkit", hint: "Skills & Evidence", run: () => jumpTo("skills") },
+    { id: "about", label: "Jump to Experience & Education", hint: "Timeline", run: () => jumpTo("about") },
+    { id: "contact", label: "Jump to Contact Form", hint: "Get in Touch", run: () => jumpTo("contact") },
     {
       id: "cv-download",
       label: "Download Master CV (PDF)",
@@ -164,9 +154,7 @@ export function CommandPalette({
                 className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm text-slate-200 transition hover:bg-slate-800/80 hover:text-white"
               >
                 <span className="flex items-center gap-2.5">
-                  {action.id === "recruiter" ? (
-                    <Zap className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-                  ) : action.id === "cv" || action.id === "cv-download" ? (
+                  {action.id === "cv" || action.id === "cv-download" ? (
                     <FileText className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
                   ) : action.id === "playground" ? (
                     <Gamepad2 className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />

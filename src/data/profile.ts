@@ -28,8 +28,10 @@ export interface ExperienceItem {
 
 export interface CapabilityGroup {
   domain: string;
+  level: string;
   skills: string[];
   evidence: string;
+  href: string;
 }
 
 export const profile = {
@@ -53,56 +55,54 @@ export const profile = {
     institution: "Deakin University, Melbourne",
     expected: "Expected August 2027",
     prior: "Prior study at PSG Institute of Advanced Studies, Coimbatore, India, before transferring to Deakin.",
-    certification: "DELF B1 (2021) — French proficiency diploma (speak, read, write)",
+    certification: "French — Intermediate (DELF B1, 2021: speak, read, write)",
   },
   languages: [
-    "English (IELTS 7.5)",
-    "French (DELF B1, 2021 — speak, read, write)",
-    "Japanese (Beginner)",
-    "Tamil",
-    "Hindi",
-    "Telugu",
+    "English — IELTS 7.5",
+    "French — Intermediate (DELF B1, 2021: speak, read, write)",
+    "Japanese — Beginner",
+    "Tamil — Conversational / Native",
+    "Hindi & Telugu — Conversational",
   ],
   interestsSummary:
-    "Curious about other cultures and languages, keen to work with an international team. Enjoys cooking (mainly Asian and Italian dishes, exploring Mediterranean and Jamaican cuisine).",
+    "Curious about international teams and cultures; enjoys cooking Asian, Italian, Mediterranean, and Jamaican dishes.",
   capabilities: [
     {
-      domain: "Applied AI & Machine Learning",
-      skills: [
-        "Python",
-        "Random Forest",
-        "Temporal Features",
-        "Cross-Validation",
-        "Confusion Matrices",
-        "GenAI Experimentation",
-        "VLMs & 3D Reasoning",
-      ],
-      evidence:
-        "Applied in Robot Execution Failure Diagnosis (SIT723/SIT792) and ongoing Honours VLM/3D Industrial Robotics research.",
+      domain: "AI & Machine Learning",
+      level: "Hands-on research",
+      skills: ["Python", "Random Forest", "Temporal Features", "Cross-Validation", "Confusion Matrices", "GenAI Experimentation"],
+      evidence: "Robot Execution Failure Diagnosis (SIT723/SIT792)",
+      href: "/research/robot-failure-diagnosis",
     },
     {
-      domain: "Robotics & Embedded Systems",
-      skills: ["ROS", "Docker", "Camera Perception", "C/C++ (Foundational)", "Sensor Integration"],
-      evidence:
-        "Applied on physical Duckietown hardware (lane-following & target-tracking) and university robotics coursework.",
+      domain: "Robotics & Simulation",
+      level: "Coursework & hardware",
+      skills: ["ROS", "Docker", "Camera Sensing", "C/C++ (Foundational)"],
+      evidence: "Duckietown Robotics Coursework",
+      href: "/projects/duckietown-robotics",
     },
     {
-      domain: "Full-Stack Software & Testing",
-      skills: [
-        "TypeScript",
-        "JavaScript",
-        "React",
-        "Express",
-        "SQL",
-        "HTML/CSS",
-        "pytest",
-        "Git/GitHub",
-        "JSON Storage",
-      ],
-      evidence:
-        "Applied in NoCodeJam Learner Dashboard (merged PR), Expense Tracker CLI (31 pytest tests), and Nestly Mortgage Planner.",
+      domain: "Frontend & Full-Stack",
+      level: "Team & personal builds",
+      skills: ["React", "TypeScript", "JavaScript", "Next.js", "Express", "HTML/CSS"],
+      evidence: "NoCodeJam PR · Nestly · HRITHIK.DEV",
+      href: "/projects/nocodejam-dashboard",
     },
-  ] satisfies CapabilityGroup[],
+    {
+      domain: "Software Quality",
+      level: "Tested workflows",
+      skills: ["pytest", "Git/GitHub", "JSON Storage", "SQL (Foundational)"],
+      evidence: "Expense Tracker CLI (31 unit tests)",
+      href: "/projects/expense-tracker-cli",
+    },
+    {
+      domain: "Research Direction",
+      level: "Ongoing investigation",
+      skills: ["Vision-Language Models", "3D Geometric Reasoning"],
+      evidence: "GenAI Industrial Robotics (In Progress)",
+      href: "/research/industrial-vlm-robotics",
+    },
+  ],
   skills: {
     programming: ["Python", "JavaScript", "TypeScript", "C/C++ (Foundational)", "Java", "SQL", "HTML/CSS"],
     frameworks: ["React", "Express", "ROS", "Docker", "pytest", "Git/GitHub", "JSON Storage"],

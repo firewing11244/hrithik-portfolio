@@ -5,6 +5,7 @@ roleOrContext: "Personal Full-Stack App"
 status: "In Progress"
 category: "engineering"
 stack: ["React", "TypeScript", "Express", "REST API"]
+github: "https://github.com/firewing11244/nestly-mortgage-planner"
 problem: "Homebuyers need clear scenario modeling to understand how interest rate and term changes affect monthly repayments and total interest."
 approach: "Building a React + TypeScript frontend paired with an Express REST API for deterministic repayment calculation; planning an AI explanation layer next."
 contribution: "Sole developer designing frontend UI, Express API endpoints, and repayment math."
