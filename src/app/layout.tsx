@@ -1,15 +1,29 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Serif, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-body",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["600", "700"],
+  variable: "--font-heading",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-code",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hrithik-portfolio.vercel.app";
@@ -40,7 +54,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${syne.variable} ${ibmPlexMono.variable} ${instrumentSerif.variable} dark`}
+    >
       <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );

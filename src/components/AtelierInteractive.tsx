@@ -131,22 +131,22 @@ export function AtelierInteractive() {
   const litLeds = Math.min(12, Math.round((typingStats.progress / 100) * 12));
 
   return (
-    <div className="mt-6 rounded-xl border border-slate-800 bg-[#080b12] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
-        <div className="flex items-center gap-2 font-mono text-xs text-orange-400">
-          <Gauge className="h-4 w-4" aria-hidden="true" />
+    <div className="mt-6 rounded-xl border border-[#2a2242] bg-[#090710]/90 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2a2242] pb-3.5">
+        <div className="flex items-center gap-2 font-mono text-xs text-purple-300">
+          <Gauge className="h-4 w-4 text-purple-400" aria-hidden="true" />
           <span>TFT REFLEX CLUSTER // INTERACTIVE BENCHMARK</span>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900/90 p-1 font-mono text-xs">
+        <div className="inline-flex rounded-lg border border-[#2a2242] bg-[#110e1b] p-1 font-mono text-xs">
           <button
             type="button"
             onClick={() => setTab("telemetry-typing")}
             aria-pressed={tab === "telemetry-typing"}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
               tab === "telemetry-typing"
-                ? "bg-orange-500/20 text-orange-300"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-amber-500/20 text-amber-300"
+                : "text-[#9e95b8] hover:text-[#f5f3ff]"
             }`}
           >
             <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
@@ -158,8 +158,8 @@ export function AtelierInteractive() {
             aria-pressed={tab === "speedcube"}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
               tab === "speedcube"
-                ? "bg-sky-500/20 text-sky-300"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-purple-600/30 text-purple-200"
+                : "text-[#9e95b8] hover:text-[#f5f3ff]"
             }`}
           >
             <Timer className="h-3.5 w-3.5" aria-hidden="true" />
@@ -172,32 +172,32 @@ export function AtelierInteractive() {
         <div className="mt-4">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-1.5" aria-label="RPM shift-light indicator">
-              <span className="mr-1 font-mono text-[10px] text-slate-500">RPM</span>
+              <span className="mr-1 font-mono text-[10px] text-[#9e95b8]">RPM</span>
               {Array.from({ length: 12 }).map((_, i) => {
                 const active = i < litLeds;
                 const colorClass =
                   i >= 9
                     ? active
                       ? "bg-red-500"
-                      : "bg-slate-800"
+                      : "bg-[#2a2242]"
                     : i >= 6
                       ? active
-                        ? "bg-orange-400"
-                        : "bg-slate-800"
+                        ? "bg-amber-400"
+                        : "bg-[#2a2242]"
                       : active
-                        ? "bg-sky-400"
-                        : "bg-slate-800";
+                        ? "bg-purple-400"
+                        : "bg-[#2a2242]";
                 return <span key={i} className={`h-2 w-4 rounded-sm transition-all ${colorClass}`} />;
               })}
             </div>
 
             <div className="flex items-center gap-5 font-mono text-xs">
               <div>
-                <span className="text-slate-500">WPM </span>
-                <span className="text-base font-semibold text-white">{typingStats.wpm}</span>
+                <span className="text-[#9e95b8]">WPM </span>
+                <span className="text-base font-semibold text-[#f5f3ff]">{typingStats.wpm}</span>
               </div>
               <div>
-                <span className="text-slate-500">ACC </span>
+                <span className="text-[#9e95b8]">ACC </span>
                 <span className="text-base font-semibold text-emerald-400">
                   {typingStats.accuracy}%
                 </span>
@@ -205,14 +205,14 @@ export function AtelierInteractive() {
               <button
                 type="button"
                 onClick={() => resetTyping(false)}
-                className="rounded border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-slate-600 hover:text-white"
+                className="rounded border border-[#2a2242] bg-[#110e1b] px-2.5 py-1 text-[11px] text-[#d4cde6] transition hover:border-purple-500/50 hover:text-white"
               >
                 Reset
               </button>
               <button
                 type="button"
                 onClick={() => resetTyping(true)}
-                className="inline-flex items-center gap-1 rounded border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-slate-600 hover:text-white"
+                className="inline-flex items-center gap-1 rounded border border-[#2a2242] bg-[#110e1b] px-2.5 py-1 text-[11px] text-[#d4cde6] transition hover:border-purple-500/50 hover:text-white"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 <span>Next Lap</span>
@@ -220,13 +220,13 @@ export function AtelierInteractive() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-4 font-mono text-sm leading-relaxed">
+          <div className="rounded-lg border border-[#2a2242] bg-[#110e1b] p-4 font-mono text-sm leading-relaxed">
             {targetText.split("").map((ch, idx) => {
-              let cls = "text-slate-500";
+              let cls = "text-[#7a7099]";
               if (idx < typed.length) {
-                cls = typed[idx] === ch ? "text-sky-300" : "bg-red-500/20 text-red-400";
+                cls = typed[idx] === ch ? "text-purple-300" : "bg-red-500/20 text-red-400";
               } else if (idx === typed.length) {
-                cls = "border-b-2 border-orange-400 text-slate-200";
+                cls = "border-b-2 border-amber-400 text-[#f5f3ff]";
               }
               return (
                 <span key={idx} className={cls}>
@@ -242,17 +242,17 @@ export function AtelierInteractive() {
             onChange={(e) => handleTypingChange(e.target.value)}
             placeholder="Start typing the telemetry line above..."
             aria-label="Typing speed test input"
-            className="mt-3 w-full rounded-lg border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+            className="mt-3 w-full rounded-lg border border-[#2a2242] bg-[#110e1b] px-3.5 py-2.5 font-mono text-xs text-[#f5f3ff] placeholder-[#6f668c] focus:border-purple-400 focus:outline-none"
           />
         </div>
       ) : (
         <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div className="space-y-3">
             <div>
-              <p className="font-mono text-[11px] uppercase text-slate-400">
+              <p className="font-mono text-[11px] uppercase text-[#9e95b8]">
                 WCA-Style 3x3 Scramble Sequence (Press Spacebar or Click)
               </p>
-              <p className="mt-1 rounded-lg border border-slate-800 bg-slate-950 px-3.5 py-2 font-mono text-sm tracking-wide text-sky-300">
+              <p className="mt-1 rounded-lg border border-[#2a2242] bg-[#110e1b] px-3.5 py-2 font-mono text-sm tracking-wide text-purple-300">
                 {scramble}
               </p>
             </div>
@@ -264,7 +264,7 @@ export function AtelierInteractive() {
                 className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs font-semibold transition ${
                   cubeRunning
                     ? "bg-red-500 text-white hover:bg-red-400"
-                    : "bg-sky-500 text-slate-950 hover:bg-sky-400"
+                    : "bg-purple-600 text-white hover:bg-purple-500"
                 }`}
               >
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />
@@ -278,7 +278,7 @@ export function AtelierInteractive() {
                   setCubeElapsedMs(0);
                   setScramble(generateScramble());
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 font-mono text-xs text-slate-300 hover:border-slate-600 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2a2242] bg-[#110e1b] px-3 py-2 font-mono text-xs text-[#d4cde6] hover:border-purple-500/50 hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Rescramble</span>
@@ -286,12 +286,12 @@ export function AtelierInteractive() {
             </div>
           </div>
 
-          <div className="flex items-center gap-5 rounded-xl border border-slate-800 bg-slate-950 px-5 py-4">
+          <div className="flex items-center gap-5 rounded-xl border border-[#2a2242] bg-[#110e1b] px-5 py-4">
             <div>
-              <p className="font-mono text-[10px] uppercase text-slate-400">
+              <p className="font-mono text-[10px] uppercase text-[#9e95b8]">
                 Clock (Hrithik PB: &lt;40.00s)
               </p>
-              <p className="font-mono text-3xl font-semibold tabular-nums text-white">
+              <p className="font-mono text-3xl font-semibold tabular-nums text-[#f5f3ff]">
                 {(cubeElapsedMs / 1000).toFixed(2)}s
               </p>
               {bestSolveMs !== null && (
@@ -301,10 +301,10 @@ export function AtelierInteractive() {
               )}
             </div>
             {lastSolves.length > 0 && (
-              <div className="border-l border-slate-800 pl-4 font-mono text-xs text-slate-400">
-                <p className="text-[10px] uppercase text-slate-500">Recent</p>
+              <div className="border-l border-[#2a2242] pl-4 font-mono text-xs text-[#9e95b8]">
+                <p className="text-[10px] uppercase text-[#7a7099]">Recent</p>
                 {lastSolves.map((ms, i) => (
-                  <p key={i} className={ms < 40000 ? "text-emerald-400" : "text-slate-300"}>
+                  <p key={i} className={ms < 40000 ? "text-emerald-400" : "text-[#d4cde6]"}>
                     {(ms / 1000).toFixed(2)}s
                   </p>
                 ))}

@@ -43,12 +43,13 @@ export const profile = {
     "Software Engineering (Honours) student at Deakin University, exploring machine learning, robotics, and modern software development through hands-on engineering projects. Keen to join an international team.",
   location: "Melbourne, VIC",
   graduation: "Expected August 2027",
-  availability: "Open to opportunities across Australia · Available from 15 January 2027",
+  availability: "Open to opportunities across Australia · SEL703 placement from 22 February 2027",
   cvPdfPath: "/Hrithik_Narayan_CV.pdf",
   contact: {
     phone: "+61 433 063 360",
     email: "hrithik.narayanv@gmail.com",
     github: "https://github.com/firewing11244",
+    portfolio: "https://hrithik-portfolio-gold-gamma.vercel.app",
   },
   education: {
     degree: "Bachelor of Software Engineering (Honours)",

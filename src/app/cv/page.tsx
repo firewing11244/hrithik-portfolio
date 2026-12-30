@@ -45,8 +45,17 @@ export default function CvPage() {
             {profile.name.toUpperCase()}
           </h1>
           <p className="mt-1 text-xs font-medium text-slate-600">
-            {profile.contact.phone} &nbsp;|&nbsp; {profile.location} &nbsp;|&nbsp;{" "}
-            {profile.contact.email} &nbsp;|&nbsp; github.com/{profile.handle}
+            {profile.contact.phone} &nbsp;|&nbsp; {profile.contact.email} &nbsp;|&nbsp;{" "}
+            {profile.location}
+          </p>
+          <p className="mt-0.5 text-xs font-medium text-sky-800">
+            <a href={profile.contact.github} className="hover:underline">
+              github.com/{profile.handle}
+            </a>
+            <span className="text-slate-400"> &nbsp;|&nbsp; </span>
+            <a href={profile.contact.portfolio} className="hover:underline">
+              {profile.contact.portfolio.replace(/^https?:\/\//, "")}
+            </a>
           </p>
           <p className="mt-1 text-xs text-slate-500">{profile.availability}</p>
           <p className="mt-2 font-mono text-xs font-semibold tracking-widest text-sky-800">

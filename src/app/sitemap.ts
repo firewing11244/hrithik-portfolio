@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProjectEntries, getResearchEntries } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hrithik-portfolio.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hrithik-portfolio-gold-gamma.vercel.app";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1.0 },

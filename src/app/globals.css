@@ -1,15 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #080d16;
-  --bg-surface: #111827;
-  --border-steel: rgba(148, 163, 184, 0.16);
-  --text-heading: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent-arc: #38bdf8;
+  --bg-obsidian: #090710;
+  --bg-surface: #110e1b;
+  --bg-elevated: #181326;
+  --border-steel: #2a2242;
+  --text-heading: #f5f3ff;
+  --text-body: #d4cde6;
+  --text-muted: #9e95b8;
+  --accent-violet: #c084fc;
+  --accent-primary: #7c3aed;
+  --accent-amber: #f59e0b;
   --accent-emerald: #34d399;
-  --accent-ember: #f97316;
-  --accent-redline: #ef4444;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-editorial), Georgia, serif;
 }
 
 html {
@@ -21,22 +30,30 @@ html {
 body {
   background-color: var(--bg-obsidian);
   background-image:
-    radial-gradient(ellipse 75% 45% at 50% -15%, rgba(56, 189, 248, 0.09), transparent),
-    linear-gradient(to right, rgba(148, 163, 184, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(ellipse 75% 45% at 50% -12%, rgba(168, 85, 247, 0.16), transparent),
+    radial-gradient(rgba(192, 132, 252, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
+.font-display {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
 ::selection {
-  background: rgba(56, 189, 248, 0.25);
-  color: #f8fafc;
+  background: rgba(168, 85, 247, 0.32);
+  color: #f5f3ff;
 }
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--accent-arc);
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-violet);
   outline-offset: 2px;
 }
 

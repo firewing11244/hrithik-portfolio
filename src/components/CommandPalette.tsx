@@ -121,11 +121,11 @@ export function CommandPalette({
       aria-label="Quick navigation command palette"
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-700 bg-[#0b0f18] shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#2a2242] bg-[#110e1b] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-800 px-4 py-3">
-          <Search className="h-4 w-4 text-sky-400" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-[#2a2242] px-4 py-3">
+          <Search className="h-4 w-4 text-purple-400" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -133,16 +133,16 @@ export function CommandPalette({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a command or jump to section..."
             aria-label="Filter navigation commands"
-            className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#f5f3ff] placeholder-[#6f668c] focus:outline-none"
           />
-          <kbd className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+          <kbd className="rounded border border-[#2a2242] bg-[#090710] px-1.5 py-0.5 font-mono text-[10px] text-[#9e95b8]">
             ESC
           </kbd>
         </div>
 
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <p className="px-3 py-6 text-center font-mono text-xs text-slate-500">
+            <p className="px-3 py-6 text-center font-mono text-xs text-[#9e95b8]">
               No matching commands.
             </p>
           ) : (
@@ -151,23 +151,23 @@ export function CommandPalette({
                 key={action.id}
                 type="button"
                 onClick={action.run}
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm text-slate-200 transition hover:bg-slate-800/80 hover:text-white"
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm text-[#d4cde6] transition hover:bg-[#181326] hover:text-white"
               >
                 <span className="flex items-center gap-2.5">
                   {action.id === "cv" || action.id === "cv-download" ? (
-                    <FileText className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                    <FileText className="h-3.5 w-3.5 text-purple-400" aria-hidden="true" />
                   ) : action.id === "playground" ? (
-                    <Gamepad2 className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                    <Gamepad2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
                   ) : action.id === "email" ? (
                     <Copy className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                   ) : action.id === "github" ? (
-                    <Github className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                    <Github className="h-3.5 w-3.5 text-purple-400" aria-hidden="true" />
                   ) : (
-                    <Terminal className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                    <Terminal className="h-3.5 w-3.5 text-purple-400" aria-hidden="true" />
                   )}
                   <span>{action.label}</span>
                 </span>
-                <span className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+                <span className="flex items-center gap-1.5 font-mono text-[11px] text-[#9e95b8]">
                   <span>{action.hint}</span>
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </span>
